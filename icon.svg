@@ -1,34 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="catBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#6366f1" />
-      <stop offset="100%" stop-color="#8b5cf6" />
+      <stop offset="50%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#ec4899" />
     </linearGradient>
-    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.25" />
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05" />
+    <linearGradient id="catKeyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e2e8f0" />
     </linearGradient>
-    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
-      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.4"/>
+    <filter id="catShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.45"/>
     </filter>
   </defs>
 
-  <!-- Background Canvas -->
-  <rect width="512" height="512" rx="110" fill="url(#bgGrad)"/>
+  <!-- Fondo Rectángulo Redondeado -->
+  <rect width="512" height="512" rx="110" fill="url(#catBgGrad)"/>
 
-  <!-- Shield Base -->
-  <path d="M256 70 L96 140 V250 C96 360 170 435 256 460 C342 435 416 360 416 250 V140 L256 70 Z" 
-        fill="url(#shieldGrad)" 
-        stroke="#ffffff" 
-        stroke-width="10" 
-        stroke-linecap="round" 
-        stroke-linejoin="round"
-        filter="url(#shadow)"/>
+  <!-- Silueta de la Llave en Forma de Gato -->
+  <g filter="url(#catShadow)">
+    <!-- Cuerpo de Llave con Cabeza y Orejas de Gato + Dientes de Llave -->
+    <path d="
+      M 256 145
+      C 230 145, 200 130, 180 100
+      C 175 140, 160 170, 160 200
+      C 160 245, 195 270, 236 272
+      V 420
+      H 276
+      V 380
+      H 310
+      V 355
+      H 276
+      V 330
+      H 300
+      V 305
+      H 276
+      V 272
+      C 317 270, 352 245, 352 200
+      C 352 170, 337 140, 332 100
+      C 312 130, 282 145, 256 145
+      Z
+    " fill="url(#catKeyGrad)"/>
 
-  <!-- Lock Icon Center -->
-  <path d="M256 190 C234 190 216 208 216 230 V260 H200 C189 260 180 269 180 280 V350 C180 361 189 370 200 370 H312 C323 370 332 361 332 350 V280 C332 269 323 260 312 260 H296 V230 C296 208 278 190 256 190 Z M256 214 C265 214 272 221 272 230 V260 H240 V230 C240 221 247 214 256 214 Z" 
-        fill="#ffffff"/>
-  
-  <circle cx="256" cy="305" r="12" fill="#6366f1"/>
-  <path d="M256 317 V335" stroke="#6366f1" stroke-width="6" stroke-linecap="round"/>
+    <!-- Ojos de Gato -->
+    <ellipse cx="215" cy="195" rx="12" ry="16" fill="#4f46e5"/>
+    <ellipse cx="297" cy="195" rx="12" ry="16" fill="#4f46e5"/>
+    <!-- Nariz Rosa -->
+    <polygon points="256,215 248,225 264,225" fill="#ec4899"/>
+    
+    <!-- Bigotes -->
+    <path d="M 135 190 L 185 198 M 130 208 L 183 208 M 135 226 L 185 218" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 377 190 L 327 198 M 382 208 L 329 208 M 377 226 L 327 218" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  </g>
 </svg>
